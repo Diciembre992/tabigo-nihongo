@@ -1,0 +1,162 @@
+---
+---
+
+<section class="game-shell" aria-label="TabiGo Quest · Juego en Canvas 2D">
+  <div class="game-topbar">
+    <div class="game-topbar-left">
+      <span class="game-new-pill">NOVEDAD</span>
+      <span class="game-scene-label" id="game-scene-indicator">Menú principal</span>
+    </div>
+
+    <div class="game-topbar-right">
+      <span class="game-save-status" id="game-save-indicator">💾 Guardado en JSON</span>
+      <button
+        type="button"
+        class="game-util-btn"
+        id="game-fullscreen-btn"
+        title="Pantalla completa"
+        aria-label="Alternar pantalla completa"
+      >
+        ⛶ Pantalla completa
+      </button>
+    </div>
+  </div>
+
+  <div class="game-canvas-stage" id="game-canvas-stage">
+    <canvas
+      id="tabigo-game-canvas"
+      class="game-canvas"
+      aria-label="Lienzo interactivo de TabiGo Quest"
+    ></canvas>
+  </div>
+
+  <p class="game-controls-hint">
+    Ratón/táctil o teclado: <code>1</code>–<code>4</code> elegir sello · <code>Espacio</code> / <code>E</code> escuchar · <code>Enter</code> iniciar · <code>Esc</code> menú.
+  </p>
+</section>
+
+<style>
+  .game-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .game-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 0.9rem;
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--radius-md);
+  }
+
+  .game-topbar-left,
+  .game-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .game-new-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--md-primary-container);
+    color: var(--md-primary);
+  }
+
+  .game-scene-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--md-on-surface);
+  }
+
+  .game-save-status {
+    font-size: 0.78rem;
+    color: var(--md-on-surface-variant);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--md-surface-low);
+  }
+
+  .game-util-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--md-on-surface);
+    background: var(--md-surface-low);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--radius-pill);
+    padding: 0.34rem 0.75rem;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .game-util-btn:hover {
+    background: var(--md-surface-container);
+    border-color: var(--md-outline);
+  }
+
+  .game-canvas-stage {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface);
+    box-shadow: var(--shadow-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-canvas-stage:fullscreen {
+    border-radius: 0;
+    border: none;
+    width: 100vw;
+    height: 100vh;
+    background: var(--md-bg);
+  }
+
+  .game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .game-controls-hint {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--md-muted);
+    margin: 0;
+  }
+
+  .game-controls-hint code {
+    background: var(--md-surface-low);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 6px;
+    padding: 0.08rem 0.35rem;
+    font-size: 0.74rem;
+    color: var(--md-on-surface);
+  }
+
+  @media (max-width: 640px) {
+    .game-canvas-stage {
+      min-height: 520px;
+      border-radius: var(--radius-md);
+    }
+
+    .game-controls-hint {
+      font-size: 0.73rem;
+    }
+  }
+</style>

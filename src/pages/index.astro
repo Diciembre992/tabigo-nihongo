@@ -8,6 +8,7 @@ import DynamicKanaTable from '../components/DynamicKanaTable.astro';
 import CalligraphyDojo from '../components/CalligraphyDojo.astro';
 import TravelSimulator from '../components/TravelSimulator.astro';
 import QuickMinigame from '../components/QuickMinigame.astro';
+import TabiGoGame from '../components/TabiGoGame.astro';
 ---
 
 <Layout title="TabiGo (旅語) · Japonés Básico Paso a Paso">
@@ -52,6 +53,26 @@ import QuickMinigame from '../components/QuickMinigame.astro';
           🎯 Repasar
         </button>
       </div>
+
+      <!-- BOTÓN DE NOVEDAD: JUEGO ROGUELIKE DE EXORCISMO (CANVAS 2D) -->
+      <button
+        type="button"
+        class="novelty-game-card"
+        id="hub-open-game-btn"
+        data-open-category="juego"
+        data-open-activity="game"
+      >
+        <span class="novelty-icon" aria-hidden="true">封</span>
+        <span class="novelty-body">
+          <span class="novelty-top-row">
+            <span class="novelty-badge">NOVEDAD</span>
+            <span class="novelty-tag">Roguelike · Hiragana &amp; Katakana</span>
+          </span>
+          <strong>Sello del Templo · Exorciza Yokais</strong>
+          <small id="hub-game-status-sub">Exorciza yokais completando talismanes en hiragana y katakana</small>
+        </span>
+        <span class="novelty-cta">Jugar ›</span>
+      </button>
 
       <!-- PASOS DESPLEGABLES -->
       <div class="steps-accordion">
@@ -179,6 +200,10 @@ import QuickMinigame from '../components/QuickMinigame.astro';
           <button type="button" class="sub-tab active" data-switch-activity="simulator">Simulador</button>
           <button type="button" class="sub-tab" data-switch-activity="minigame">Reto Yamanote</button>
         </div>
+
+        <div class="sub-activity-tabs" id="sub-tabs-juego" hidden>
+          <button type="button" class="sub-tab active" data-switch-activity="game">Sello del Templo</button>
+        </div>
       </div>
 
       <div class="activity-pane view-animate" id="pane-builder">
@@ -207,6 +232,10 @@ import QuickMinigame from '../components/QuickMinigame.astro';
 
       <div class="activity-pane view-animate" id="pane-minigame" hidden>
         <QuickMinigame />
+      </div>
+
+      <div class="activity-pane view-animate" id="pane-game" hidden>
+        <TabiGoGame />
       </div>
 
       <div class="next-step-footer">
@@ -348,6 +377,106 @@ import QuickMinigame from '../components/QuickMinigame.astro';
 
   .text-action-btn:hover {
     background: var(--md-primary-container);
+  }
+
+  /* BOTÓN DE NOVEDAD · JUEGO CANVAS */
+  .novelty-game-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--md-outline);
+    background: var(--md-grad-rose);
+    text-align: left;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .novelty-game-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--md-primary);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .novelty-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 14px;
+    background: var(--md-primary-container);
+    border: 1.5px solid var(--md-primary);
+    color: var(--md-primary);
+    font-family: var(--font-serif-jp);
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .novelty-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+  }
+
+  .novelty-top-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .novelty-badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.14rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+  }
+
+  .novelty-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--md-on-surface-variant);
+  }
+
+  .novelty-body strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--md-on-surface);
+  }
+
+  .novelty-body small {
+    font-size: 0.8rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  .novelty-cta {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--md-primary);
+    padding: 0.38rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background: var(--md-primary-container);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 520px) {
+    .novelty-game-card {
+      padding: 0.85rem 0.9rem;
+      gap: 0.75rem;
+    }
+
+    .novelty-cta {
+      display: none;
+    }
   }
 
   /* PASOS DESPLEGABLES */

@@ -1,4 +1,11 @@
 import { VOCAB_ITEMS } from '../data/japaneseData';
+import {
+  createDefaultGameSave,
+  createTabiGoGame,
+  normalizeGameSave,
+  type GameEngine,
+  type GameSaveData,
+} from '../game';
 
 export interface ItemMasteryStat {
   id: string;
@@ -28,6 +35,7 @@ interface AppState {
     simClaimed: boolean;
   };
   itemStats: Record<string, ItemMasteryStat>;
+  game: GameSaveData;
 }
 
 const STORAGE_KEY = 'tabigo_progress_v2';
@@ -50,10 +58,12 @@ const DEFAULT_STATE: AppState = {
     simClaimed: false,
   },
   itemStats: {},
+  game: createDefaultGameSave(),
 };
 
 export function initTabiGoApp() {
   let state: AppState = loadLocalState();
+  let gameEngine: GameEngine | null = null;
 
   function normalizeState(rawObj: Partial<AppState>): AppState {
     const merged: AppState = {
@@ -69,6 +79,7 @@ export function initTabiGoApp() {
       stamps: Array.isArray(rawObj.stamps) ? rawObj.stamps : [],
       masteredVocab: Array.isArray(rawObj.masteredVocab) ? rawObj.masteredVocab : [],
       practicedChars: Array.isArray(rawObj.practicedChars) ? rawObj.practicedChars : [],
+      game: normalizeGameSave(rawObj.game),
     };
 
     const today = new Date().toISOString().slice(0, 10);
@@ -107,13 +118,15 @@ export function initTabiGoApp() {
       const localCount = Object.keys(state.itemStats || {}).length;
 
       // Si el fichero JSON en /storage/user-progress.json tiene datos (o más progreso), cargarlo como fuente principal
-      if (fileXp > 0 || fileCount > 0 || (state.xp === 0 && localCount === 0)) {
+      if (fileXp > 0 || fileCount > 0 || Boolean(fileData.game) || (state.xp === 0 && localCount === 0)) {
         state = normalizeState({
           ...state,
           ...fileData,
           itemStats: { ...state.itemStats, ...(fileData.itemStats || {}) },
+          game: fileData.game ? normalizeGameSave(fileData.game) : state.game,
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        gameEngine?.syncSave(state.game);
         renderGamificationUI();
       } else if (state.xp > 0 || localCount > 0) {
         // Persistir el estado local hacia el fichero /storage/user-progress.json
@@ -231,6 +244,7 @@ export function initTabiGoApp() {
           throw new Error('Formato JSON inválido');
         }
         state = normalizeState(parsed);
+        gameEngine?.syncSave(state.game);
         saveState();
         showToast('¡Progreso JSON cargado y aplicado con éxito!', '⬆️');
       } catch {
@@ -713,6 +727,16 @@ export function initTabiGoApp() {
           : 'Nivel 0 · Intro';
       hubStep3Badge.textContent = `旅 · ${s3Lvl} · ${scenStamps}/4 Escenarios`;
     }
+
+    // Resumen vivo del botón Novedad del juego en el Home
+    const hubGameStatusSub = document.getElementById('hub-game-status-sub');
+    if (hubGameStatusSub && state.game) {
+      if (state.game.stats.sessionsPlayed > 0) {
+        hubGameStatusSub.textContent = `Récord: ${state.game.stats.bestScore} pts · Victorias: ${state.game.stats.victories || 0} · Mejor racha: x${state.game.stats.bestCombo}`;
+      } else {
+        hubGameStatusSub.textContent = 'Exorciza yokais completando talismanes en hiragana y katakana';
+      }
+    }
   }
 
   // Soft Japanese Koto / Chime synthesizer via Web Audio API for tactile feedback
@@ -953,6 +977,7 @@ export function initTabiGoApp() {
     document.getElementById('meta-theme-color')?.setAttribute('content', theme === 'dark' ? '#14110F' : '#FBF9F5');
     if (themeToggleIcon) themeToggleIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
     themeToggleBtn?.setAttribute('aria-pressed', String(theme === 'dark'));
+    gameEngine?.setTheme(theme);
   }
 
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
@@ -1004,6 +1029,7 @@ export function initTabiGoApp() {
 
   resetBtn?.addEventListener('click', () => {
     state = structuredClone(DEFAULT_STATE);
+    gameEngine?.syncSave(state.game);
     saveState();
     showToast('Progreso JSON reiniciado', '🔄');
   });
@@ -2826,8 +2852,9 @@ export function initTabiGoApp() {
   const subTabsHablar = document.getElementById('sub-tabs-hablar');
   const subTabsEscritura = document.getElementById('sub-tabs-escritura');
   const subTabsPractica = document.getElementById('sub-tabs-practica');
+  const subTabsJuego = document.getElementById('sub-tabs-juego');
 
-  type CategoryId = 'hablar' | 'escritura' | 'practica';
+  type CategoryId = 'hablar' | 'escritura' | 'practica' | 'juego';
   type ActivityId =
     | 'builder'
     | 'visual-words'
@@ -2835,7 +2862,8 @@ export function initTabiGoApp() {
     | 'kana-table'
     | 'dojo'
     | 'simulator'
-    | 'minigame';
+    | 'minigame'
+    | 'game';
 
   const ACTIVITY_ORDER: {
     activity: ActivityId;
@@ -2891,7 +2919,76 @@ export function initTabiGoApp() {
       category: 'practica',
       nextLabel: '✓ Volver al menú de inicio',
     },
+    {
+      activity: 'game',
+      category: 'juego',
+      nextLabel: '✓ Volver al menú de inicio',
+    },
   ];
+
+  // MOTOR DEL JUEGO ROGUELIKE CANVAS 2D (src/game/) — Inicialización diferida y guardado unificado
+  const PHASE_LABELS: Record<string, string> = {
+    MENU: 'Menú del Templo',
+    BATTLE: 'Combate · Exorcismo',
+    REWARD: 'Reliquia del Santuario',
+    GAME_OVER: 'Fin de Expedición',
+    VICTORY: '¡Templo Purificado!',
+  };
+
+  function ensureGameEngine(): GameEngine | null {
+    if (gameEngine) return gameEngine;
+    const canvasEl = document.getElementById('tabigo-game-canvas') as HTMLCanvasElement | null;
+    if (!canvasEl) return null;
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    gameEngine = createTabiGoGame(
+      canvasEl,
+      {
+        getGameSave: () => state.game,
+        persistGameSave: (data) => {
+          state.game = data;
+          saveState();
+        },
+        exitToHome: () => showHub(),
+        notify: (msg, icon) => showToast(msg, icon || '⛩️'),
+        awardXp: (amount, reason) => addXP(amount, reason),
+      },
+      currentTheme
+    );
+
+    const sceneIndicator = document.getElementById('game-scene-indicator');
+    const saveIndicator = document.getElementById('game-save-indicator');
+
+    gameEngine.onPhaseChange((phase) => {
+      if (sceneIndicator) {
+        sceneIndicator.textContent = PHASE_LABELS[phase] || phase;
+      }
+    });
+
+    gameEngine.onSave((saved) => {
+      if (saveIndicator) {
+        const timeStr = new Date(saved.updatedAt).toLocaleTimeString('es-ES', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        saveIndicator.textContent = `💾 Guardado (${timeStr})`;
+      }
+    });
+
+    const stageEl = document.getElementById('game-canvas-stage');
+    const fsBtn = document.getElementById('game-fullscreen-btn');
+    fsBtn?.addEventListener('click', () => {
+      if (!stageEl) return;
+      if (document.fullscreenElement) {
+        void document.exitFullscreen();
+      } else {
+        void stageEl.requestFullscreen?.();
+      }
+    });
+
+    return gameEngine;
+  }
 
   let currentActivity: ActivityId = 'builder';
 
@@ -2938,6 +3035,7 @@ export function initTabiGoApp() {
   document.getElementById('hub-upload-json-btn')?.addEventListener('click', closeDrawer);
 
   function showHub() {
+    gameEngine?.pause();
     if (hubView) hubView.hidden = false;
     if (workspaceView) workspaceView.hidden = true;
     if (backToHubBtn) backToHubBtn.hidden = true;
@@ -2947,7 +3045,13 @@ export function initTabiGoApp() {
   function openWorkspace(category: CategoryId, activity?: ActivityId) {
     const resolvedActivity: ActivityId =
       activity ||
-      (category === 'hablar' ? 'builder' : category === 'escritura' ? 'kana-table' : 'simulator');
+      (category === 'hablar'
+        ? 'builder'
+        : category === 'escritura'
+        ? 'kana-table'
+        : category === 'juego'
+        ? 'game'
+        : 'simulator');
 
     currentActivity = resolvedActivity;
 
@@ -2964,6 +3068,7 @@ export function initTabiGoApp() {
     if (subTabsHablar) subTabsHablar.hidden = category !== 'hablar';
     if (subTabsEscritura) subTabsEscritura.hidden = category !== 'escritura';
     if (subTabsPractica) subTabsPractica.hidden = category !== 'practica';
+    if (subTabsJuego) subTabsJuego.hidden = category !== 'juego';
 
     // Update Sub-tab active state
     document.querySelectorAll<HTMLButtonElement>('[data-switch-activity]').forEach((btn) => {
@@ -2978,6 +3083,8 @@ export function initTabiGoApp() {
           ? 'Paso 1 · Hablar y vocabulario'
           : category === 'escritura'
           ? 'Paso 2 · Leer y escribir'
+          : category === 'juego'
+          ? 'Novedad · Sello del Templo (Roguelike)'
           : 'Paso 3 · Practicar en viaje';
     }
     closeDrawer();
@@ -2991,12 +3098,21 @@ export function initTabiGoApp() {
       dojo: document.getElementById('pane-dojo'),
       simulator: document.getElementById('pane-simulator'),
       minigame: document.getElementById('pane-minigame'),
+      game: document.getElementById('pane-game'),
     };
 
     (Object.keys(allPanes) as ActivityId[]).forEach((key) => {
       const pane = allPanes[key];
       if (pane) pane.hidden = key !== resolvedActivity;
     });
+
+    // Activar o pausar el motor Canvas según la vista activa
+    if (resolvedActivity === 'game') {
+      const engine = ensureGameEngine();
+      engine?.start();
+    } else {
+      gameEngine?.pause();
+    }
 
     // Update Next Step Footer Button
     const stepMeta = ACTIVITY_ORDER.find((s) => s.activity === resolvedActivity);

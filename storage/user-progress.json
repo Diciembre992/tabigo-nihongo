@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "updatedAt": "2026-10-25T22:40:58.357Z",
-  "xp": 607,
-  "streak": 1,
-  "lastDate": "2026-10-25",
+  "updatedAt": "2026-12-22T02:34:17.522Z",
+  "xp": 707,
+  "streak": 3,
+  "lastDate": "2026-12-22",
   "stamps": [
     "first-voice",
     "yamanote-ace",
@@ -23,11 +23,11 @@
     "hira-su"
   ],
   "quests": {
-    "voice": 4,
-    "kanji": 2,
+    "voice": 0,
+    "kanji": 0,
     "sim": 0,
-    "voiceClaimed": true,
-    "kanjiClaimed": true,
+    "voiceClaimed": false,
+    "kanjiClaimed": false,
     "simClaimed": false
   },
   "itemStats": {
@@ -210,6 +210,38 @@
       "misses": 0,
       "level": "dominado",
       "lastReviewed": "2026-10-25T22:30:26.119Z"
+    }
+  },
+  "game": {
+    "schemaVersion": 2,
+    "updatedAt": "2026-12-22T02:34:17.477Z",
+    "settings": {
+      "soundEnabled": true,
+      "voiceAudioEnabled": true,
+      "showRomajiHints": true,
+      "difficulty": "intro"
+    },
+    "stats": {
+      "sessionsPlayed": 13,
+      "victories": 0,
+      "bestScore": 700,
+      "totalScore": 2625,
+      "bestCombo": 3,
+      "totalPlayTimeSec": 219,
+      "wordsCleared": 12
+    },
+    "progress": {
+      "hasActiveRun": false,
+      "currentStage": 1,
+      "unlockedStages": [
+        1,
+        2
+      ],
+      "unlockedBadges": [],
+      "lastScene": "GAME_OVER",
+      "checkpointData": {
+        "startedAt": "2026-12-21T21:21:28.587Z"
+      }
     }
   }
 }

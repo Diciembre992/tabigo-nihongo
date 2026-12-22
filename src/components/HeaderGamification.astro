@@ -73,6 +73,16 @@
       <span class="dl-ico">🏠</span> Inicio
     </button>
 
+    <button
+      type="button"
+      class="drawer-link drawer-game-link"
+      data-switch-activity="game"
+    >
+      <span class="dl-ico">⛩️</span>
+      <span>Sello del Templo</span>
+      <span class="drawer-new-badge">NOVEDAD</span>
+    </button>
+
     <details class="drawer-step" name="drawer-steps" open>
       <summary><span class="dl-num">1</span> Hablar y vocabulario <span class="dl-chev"></span></summary>
       <div class="drawer-sub">
@@ -492,6 +502,17 @@
   .dl-ico {
     width: 22px;
     text-align: center;
+  }
+
+  .drawer-new-badge {
+    margin-left: auto;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.14rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
   }
 
   .dl-num {
