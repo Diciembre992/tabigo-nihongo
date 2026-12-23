@@ -193,7 +193,7 @@ export class TempleAudio {
   }
 
   /** Tonos sintéticos suaves (Web Audio API sin archivos externos) */
-  public playTone(kind: 'tap' | 'hit' | 'crit' | 'miss' | 'exorcise' | 'victory'): void {
+  public playTone(kind: 'tap' | 'hit' | 'crit' | 'miss' | 'exorcise' | 'victory' | 'heal'): void {
     if (!this.sfxEnabled || typeof window === 'undefined') return;
     try {
       const AudioCtor =
@@ -215,6 +215,7 @@ export class TempleAudio {
         miss: { freqs: [220, 174.61], step: 0.08, dur: 0.18, wave: 'sawtooth' },
         exorcise: { freqs: [440, 587.33, 880], step: 0.075, dur: 0.24, wave: 'sine' },
         victory: { freqs: [523.25, 659.25, 783.99, 1046.5, 1318.5], step: 0.08, dur: 0.28, wave: 'triangle' },
+        heal: { freqs: [523.25, 659.25, 783.99, 1046.5], step: 0.07, dur: 0.24, wave: 'sine' },
       };
 
       const seq = sequences[kind];

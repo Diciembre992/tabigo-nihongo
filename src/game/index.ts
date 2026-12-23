@@ -1,12 +1,26 @@
 import { TempleAudio } from './audio';
 import { createDefaultGameSave, GAME_CONFIG, GAME_META, GAME_PALETTES } from './config';
+import { ACHIEVEMENTS, ACTIVE_CHALLENGES } from './data/achievements';
 import { KANA_BANK } from './data/kana';
+import { KANJI_BADGES } from './data/kanjiBadges';
+import { getTempleForNumber, TEMPLES } from './data/yokais';
 import { TempleGameLoop, pickDistractors } from './gameLoop';
 import { GameSaveManager, normalizeGameSave } from './save/GameSaveManager';
 import { TempleGameUI } from './ui';
 import type { GameHostBridge, GamePhase, GameSaveData, GameThemeMode } from './types';
 
-export { GAME_CONFIG, GAME_META, GAME_PALETTES, KANA_BANK, createDefaultGameSave };
+export {
+  ACHIEVEMENTS,
+  ACTIVE_CHALLENGES,
+  GAME_CONFIG,
+  GAME_META,
+  GAME_PALETTES,
+  KANA_BANK,
+  KANJI_BADGES,
+  TEMPLES,
+  getTempleForNumber,
+  createDefaultGameSave,
+};
 export { TempleAudio, TempleGameLoop, pickDistractors, GameSaveManager, normalizeGameSave, TempleGameUI };
 export type {
   GameHostBridge,
@@ -15,6 +29,7 @@ export type {
   GameSaveData,
   GameThemeMode,
   KanaScriptFilter,
+  RankingEntry,
   RuntimeGameState,
   UpgradeDef,
   WordEntry,

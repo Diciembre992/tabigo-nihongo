@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T02:34:17.522Z",
-  "xp": 707,
-  "streak": 3,
-  "lastDate": "2026-12-22",
+  "updatedAt": "2026-12-23T00:39:33.816Z",
+  "xp": 6162,
+  "streak": 4,
+  "lastDate": "2026-12-23",
   "stamps": [
     "first-voice",
     "yamanote-ace",
@@ -214,34 +214,386 @@
   },
   "game": {
     "schemaVersion": 2,
-    "updatedAt": "2026-12-22T02:34:17.477Z",
+    "updatedAt": "2026-12-23T00:39:33.769Z",
     "settings": {
       "soundEnabled": true,
       "voiceAudioEnabled": true,
       "showRomajiHints": true,
-      "difficulty": "intro"
+      "difficulty": "intro",
+      "kanaScriptFilter": "hiragana"
     },
     "stats": {
-      "sessionsPlayed": 13,
-      "victories": 0,
-      "bestScore": 700,
-      "totalScore": 2625,
-      "bestCombo": 3,
-      "totalPlayTimeSec": 219,
-      "wordsCleared": 12
+      "sessionsPlayed": 54,
+      "victories": 22,
+      "templesCleared": 22,
+      "maxTempleReached": 5,
+      "bestScore": 29281,
+      "totalScore": 152040,
+      "bestCombo": 12,
+      "totalPlayTimeSec": 2696,
+      "wordsCleared": 359
     },
     "progress": {
       "hasActiveRun": false,
       "currentStage": 1,
       "unlockedStages": [
         1,
-        2
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
       ],
       "unlockedBadges": [],
       "lastScene": "GAME_OVER",
       "checkpointData": {
         "startedAt": "2026-12-21T21:21:28.587Z"
       }
+    },
+    "ranking": [
+      {
+        "id": "rk-1797925520511-917",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 29281,
+        "templeReached": 5,
+        "mode": "kana",
+        "bestStreak": 12,
+        "date": "2026-12-22T07:45:20.511Z"
+      },
+      {
+        "id": "rk-1797924373027-166",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 22069,
+        "templeReached": 4,
+        "mode": "kana",
+        "bestStreak": 10,
+        "date": "2026-12-22T07:26:13.027Z"
+      },
+      {
+        "id": "rk-1797986330626-82",
+        "kanjiCode": [
+          "狐",
+          "星",
+          "光"
+        ],
+        "kanjiEmojis": [
+          "🦊",
+          "⭐",
+          "✨"
+        ],
+        "score": 10250,
+        "templeReached": 3,
+        "mode": "panels_kana",
+        "bestStreak": 10,
+        "date": "2026-12-23T00:38:50.626Z"
+      },
+      {
+        "id": "rk-1797924068288-794",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 8402,
+        "templeReached": 3,
+        "mode": "kana",
+        "bestStreak": 8,
+        "date": "2026-12-22T07:21:08.288Z"
+      },
+      {
+        "id": "rk-1797927330684-264",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 7428,
+        "templeReached": 2,
+        "mode": "kana",
+        "bestStreak": 4,
+        "date": "2026-12-22T08:15:30.684Z"
+      },
+      {
+        "id": "rk-1797929338193-385",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 5450,
+        "templeReached": 2,
+        "mode": "kana",
+        "bestStreak": 6,
+        "date": "2026-12-22T08:48:58.193Z"
+      },
+      {
+        "id": "rk-1797923675074-229",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 4940,
+        "templeReached": 2,
+        "mode": "kana",
+        "bestStreak": 5,
+        "date": "2026-12-22T07:14:35.074Z"
+      },
+      {
+        "id": "rk-1797923529075-972",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 3975,
+        "templeReached": 2,
+        "mode": "kana",
+        "bestStreak": 5,
+        "date": "2026-12-22T07:12:09.075Z"
+      },
+      {
+        "id": "rk-1797986068191-787",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 3638,
+        "templeReached": 1,
+        "mode": "panels_kana",
+        "bestStreak": 7,
+        "date": "2026-12-23T00:34:28.191Z"
+      },
+      {
+        "id": "rk-1797923812294-415",
+        "kanjiCode": [
+          "鬼",
+          "龍",
+          "火"
+        ],
+        "kanjiEmojis": [
+          "👹",
+          "🐉",
+          "🔥"
+        ],
+        "score": 3525,
+        "templeReached": 2,
+        "mode": "kana",
+        "bestStreak": 4,
+        "date": "2026-12-22T07:16:52.294Z"
+      }
+    ],
+    "achievements": {
+      "unlockedTrophyIds": [
+        "first-exorcism",
+        "streak-3",
+        "high-score-3000",
+        "clean-boss",
+        "temple-1-clear",
+        "tactician",
+        "kana-scholar",
+        "record-signer",
+        "travel-lexicon",
+        "streak-7",
+        "temple-2-clear"
+      ],
+      "completedChallengeIds": [
+        "ch-perfect-room",
+        "ch-no-audio-yokai",
+        "ch-fast-seals-3",
+        "ch-seals-5",
+        "ch-relic-3",
+        "ch-special-3"
+      ],
+      "counters": {
+        "yokaisExorcised": 34,
+        "powersUsed": 29,
+        "kanaSealsCleared": 62,
+        "wordSealsCleared": 31,
+        "perfectBosses": 3,
+        "recordsSigned": 4
+      }
+    },
+    "practice": {
+      "totalSealsPracticed": 177,
+      "sessionsCompleted": 0,
+      "masteredIds": [
+        "kana-h-ro",
+        "kana-h-tsu",
+        "kana-h-u",
+        "kana-h-ha",
+        "kana-h-e",
+        "kana-h-n",
+        "kana-h-wa",
+        "kana-h-te",
+        "kana-h-hi",
+        "kana-h-o",
+        "kana-h-yo",
+        "kana-h-re",
+        "kana-h-su",
+        "kana-h-nu",
+        "kana-h-ru",
+        "kana-h-ko",
+        "kana-h-wo",
+        "kana-h-so",
+        "kana-h-ra",
+        "kana-h-mi",
+        "kana-h-he",
+        "kana-h-sa",
+        "kana-h-ka",
+        "kana-h-i",
+        "kana-h-ki",
+        "kana-h-ma",
+        "kana-h-yu",
+        "kana-h-mu",
+        "kana-h-ne",
+        "kana-h-mo",
+        "kana-h-se",
+        "kana-h-ho",
+        "kana-h-fu",
+        "kana-h-ya",
+        "kana-h-ni",
+        "kana-h-ke",
+        "kana-h-no",
+        "kana-h-to",
+        "kana-h-na",
+        "kana-h-ri",
+        "kana-h-ta",
+        "kana-h-shi",
+        "kana-h-ku",
+        "kana-h-me",
+        "kana-h-a",
+        "kana-h-chi",
+        "h-nimotsu",
+        "h-osake",
+        "h-ryokan",
+        "h-kusuri",
+        "h-hana",
+        "h-tenki",
+        "h-iriguchi",
+        "h-kagi",
+        "h-hidari",
+        "h-noriba",
+        "h-onsen",
+        "h-hoshi",
+        "h-yama",
+        "h-okane",
+        "h-omiyage",
+        "h-tokei",
+        "h-migi",
+        "h-inu",
+        "h-ocha",
+        "h-eki",
+        "h-yoyaku",
+        "h-sakana",
+        "h-jitensha",
+        "h-kaban",
+        "h-mizu"
+      ],
+      "weakIds": [
+        "kana-h-sa",
+        "kana-h-se",
+        "kana-h-ni",
+        "kana-h-hi",
+        "kana-h-ro",
+        "kana-h-re",
+        "kana-h-mi",
+        "kana-h-te",
+        "kana-h-ho",
+        "kana-h-n",
+        "kana-h-wa",
+        "kana-h-ru",
+        "kana-h-mo",
+        "kana-h-fu",
+        "kana-h-ha",
+        "kana-h-shi",
+        "kana-h-ka",
+        "kana-h-na",
+        "kana-h-ya",
+        "kana-h-ki",
+        "kana-h-ne",
+        "kana-h-e",
+        "kana-h-me",
+        "kana-h-mu",
+        "kana-h-no",
+        "kana-h-to",
+        "kana-h-he",
+        "kana-h-u",
+        "k-rokka",
+        "k-sumaho",
+        "k-toire",
+        "k-terebi",
+        "h-ocha",
+        "h-kaban",
+        "h-sakana",
+        "h-migi",
+        "k-kohi",
+        "h-hidari",
+        "k-kado",
+        "h-chizu"
+      ],
+      "bestWarmupAccuracy": 0,
+      "bestWarmupAvgSec": 0
     }
   }
 }

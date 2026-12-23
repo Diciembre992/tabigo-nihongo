@@ -2933,6 +2933,9 @@ export function initTabiGoApp() {
     REWARD: 'Reliquia del Santuario',
     GAME_OVER: 'Fin de Expedición',
     VICTORY: '¡Templo Purificado!',
+    RECORD_ENTRY: '¡Nuevo Récord · Firma de 3 Kanjis!',
+    RANKING: '🏆 Ranking de Puntuaciones',
+    TROPHIES: '🎖️ Trofeos y Desafíos',
   };
 
   function ensureGameEngine(): GameEngine | null {

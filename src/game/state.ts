@@ -1,4 +1,6 @@
 import { GAME_CONFIG } from './config';
+import { getTempleForNumber } from './data/yokais';
+import { createDefaultPracticeConfig } from './practice';
 import type {
   GameMode,
   GamePhase,
@@ -22,6 +24,11 @@ export function createDefaultModifiers(): UpgradeModifiers {
     quickSealBonusDamage: 0,
     scoreMultiplier: 1,
     firstCurseShieldPerRoom: false,
+    romajiRevealCountPerUse: GAME_CONFIG.DEFAULT_ROMAJI_REVEAL_COUNT,
+    hintSlowAmount: 0,
+    templeClearHealBonus: 0,
+    templeClearPowerBonus: 0,
+    discardBonusPerTemple: 0,
   };
 }
 
@@ -30,10 +37,14 @@ export function createInitialRuntimeState(
   mode: GameMode = 'words',
   kanaScriptFilter: KanaScriptFilter = 'both'
 ): RuntimeGameState {
+  const firstTemple = getTempleForNumber(1);
   return {
     phase: initialPhase,
     mode,
     kanaScriptFilter,
+    templeNumber: 1,
+    currentTemple: firstTemple,
+    templesClearedInRun: 0,
     spirit: GAME_CONFIG.INITIAL_SPIRIT,
     maxSpirit: GAME_CONFIG.INITIAL_SPIRIT,
     score: 0,
@@ -47,15 +58,43 @@ export function createInitialRuntimeState(
     attackProgress: 0,
     attackDurationSec: GAME_CONFIG.BASE_ATTACK_TIME_SEC,
     audioChargesRemaining: GAME_CONFIG.FREE_AUDIO_CHARGES_PER_YOKAI,
+    powers: {
+      romaji: GAME_CONFIG.INITIAL_ROMAJI_CHARGES,
+      hint: GAME_CONFIG.INITIAL_HINT_CHARGES,
+      discard: GAME_CONFIG.INITIAL_DISCARD_CHARGES,
+    },
     roomCurseStacks: 0,
     roomCurseShieldUsed: false,
     talisman: null,
+    panelBoard: null,
+    monkHurtFlash: 0,
+    yokaiAttackAnimSec: -1,
+    yokaiAttackCursePct: 0,
+    spiritAnimKind: 'none',
+    spiritAnimSec: -1,
+    spiritAnimDelta: 0,
+    spiritAnimPrevCount: GAME_CONFIG.INITIAL_SPIRIT,
     recentWordIds: [],
     activeUpgradeIds: [],
     rewardChoices: [],
     modifiers: createDefaultModifiers(),
     feedback: null,
     revealCinematic: null,
+    pendingRecord: null,
+    lastRegisteredRankingId: null,
+    roomAudioUsedCount: 0,
+    fastSealsInRun: 0,
+    specialSealsInRun: 0,
+    runCompletedChallengeIds: [],
+    runEarnedRewards: [],
+    runBonusPointsAwarded: 0,
+    canSignRecordFromEnd: false,
+    activeShopBonusIds: [],
+    trophyBanner: null,
+    trophyQueue: [],
+    trophiesTab: 'trophies',
+    practiceConfig: createDefaultPracticeConfig(),
+    practice: null,
     monkPulse: 0,
     yokaiHitFlash: 0,
     screenShake: 0,
@@ -120,7 +159,10 @@ export function computeEffectiveAttackDuration(state: RuntimeGameState, yokai: Y
     state.roomCurseStacks * perStack
   );
   const afterCurse = baseWithUpgrades * (1 - totalReduction);
-  const speedFactor = yokai.attackSpeedMultiplier * state.modifiers.attackSpeedMultiplier;
+  const speedFactor =
+    yokai.attackSpeedMultiplier *
+    state.currentTemple.speedMultiplier *
+    state.modifiers.attackSpeedMultiplier;
   return Math.max(GAME_CONFIG.MIN_ATTACK_TIME_SEC, afterCurse / Math.max(0.5, speedFactor));
 }
 

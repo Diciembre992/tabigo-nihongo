@@ -88,4 +88,59 @@ export const ROGUELIKE_UPGRADES: readonly UpgradeDef[] = [
       state.modifiers.extraAudioPenaltyDelta += 0.10;
     },
   },
+  {
+    id: 'lente-pergamino',
+    name: 'Lente de Pergamino',
+    jpName: '巻物眼鏡',
+    icon: '👁️',
+    benefitText: '+3 cargas de Romaji y revela 2 opciones por uso.',
+    tradeoffText: '-1.5s al tiempo base por sello.',
+    apply: (state) => {
+      state.powers.romaji += 3;
+      state.modifiers.romajiRevealCountPerUse += 1;
+      state.modifiers.baseTimeDeltaSec -= 1.5;
+    },
+  },
+  {
+    id: 'abanico-purificador',
+    name: 'Abanico Purificador',
+    jpName: '祓い扇',
+    icon: '🪭',
+    benefitText: '+2 cargas de Descartar ahora y +1 extra por templo.',
+    tradeoffText: 'Audio extra avanza +10% adicional la barra.',
+    apply: (state) => {
+      state.powers.discard += 2;
+      state.modifiers.discardBonusPerTemple += 1;
+      state.modifiers.extraAudioPenaltyDelta += 0.10;
+    },
+  },
+  {
+    id: 'farol-sabiduria',
+    name: 'Farol de Sabiduría',
+    jpName: '知恵灯',
+    icon: '🏮',
+    benefitText: '+2 cargas de Pista y usar Pista retrocede -20% el ataque.',
+    tradeoffText: 'Los siguientes yokais ganan +1 sello adicional.',
+    apply: (state) => {
+      state.powers.hint += 2;
+      state.modifiers.hintSlowAmount += 0.2;
+      state.modifiers.yokaiExtraSeals += 1;
+    },
+  },
+  {
+    id: 'amuleto-peregrino',
+    name: 'Amuleto del Peregrino',
+    jpName: '巡礼守',
+    icon: '⛩️',
+    benefitText: '+1 a todos los poderes ahora y +1 Espíritu al cambiar de templo.',
+    tradeoffText: 'Los yokais atacan un 12% más rápido.',
+    apply: (state) => {
+      state.powers.romaji += 1;
+      state.powers.hint += 1;
+      state.powers.discard += 1;
+      state.modifiers.templeClearHealBonus += 1;
+      state.modifiers.templeClearPowerBonus += 1;
+      state.modifiers.attackSpeedMultiplier *= 1.12;
+    },
+  },
 ];
